@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1449dde927011c440aab11108d8e92b3
+guid: 309ea295fc8a9c24d858bc850eb44c2f
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -31,11 +31,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: mixamo.com
+      name: AgentAimStrafeRight
       takeName: mixamo.com
       internalID: -203655887218126122
       firstFrame: 0
-      lastFrame: 192
+      lastFrame: 86
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

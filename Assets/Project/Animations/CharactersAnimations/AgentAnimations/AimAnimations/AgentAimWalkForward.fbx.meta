@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 85fb3f6316712ef469b4ede5939997bc
+guid: f7abfd7f4ee6e7f4b8405f99f6deccca
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -31,11 +31,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: mixamo.com
+      name: AgentAimWalkForward
       takeName: mixamo.com
       internalID: -203655887218126122
       firstFrame: 0
-      lastFrame: 62
+      lastFrame: 82
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

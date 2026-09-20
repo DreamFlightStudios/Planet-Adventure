@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8a59d91811816f94a85d3f6fcb386f99
+guid: 1a31dc4b5a01e7648994dec2c2ec35b6
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -31,11 +31,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: mixamo.com
+      name: AgentGunReload
       takeName: mixamo.com
       internalID: -203655887218126122
       firstFrame: 0
-      lastFrame: 15
+      lastFrame: 198
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
