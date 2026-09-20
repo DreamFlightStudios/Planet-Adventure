@@ -80,6 +80,24 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AIm"",
+                    ""type"": ""Button"",
+                    ""id"": ""58631b53-833a-480f-8f95-e697c4d69ed2"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Shoot"",
+                    ""type"": ""Button"",
+                    ""id"": ""d0f365c4-170a-483d-9ccf-271c941ffa8c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -247,6 +265,28 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""action"": ""QuestInfo"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""df8bcc66-04e4-4d7e-be4a-b0fbec48d4ba"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AIm"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ebba579d-fd94-4140-ad9b-c17536b1873e"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Shoot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -289,6 +329,8 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_Crouch = m_Player.FindAction("Crouch", throwIfNotFound: true);
         m_Player_QuestInfo = m_Player.FindAction("QuestInfo", throwIfNotFound: true);
+        m_Player_AIm = m_Player.FindAction("AIm", throwIfNotFound: true);
+        m_Player_Shoot = m_Player.FindAction("Shoot", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Pause = m_UI.FindAction("Pause", throwIfNotFound: true);
@@ -365,6 +407,8 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_Crouch;
     private readonly InputAction m_Player_QuestInfo;
+    private readonly InputAction m_Player_AIm;
+    private readonly InputAction m_Player_Shoot;
     public struct PlayerActions
     {
         private @InputSystem m_Wrapper;
@@ -375,6 +419,8 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
         public InputAction @Crouch => m_Wrapper.m_Player_Crouch;
         public InputAction @QuestInfo => m_Wrapper.m_Player_QuestInfo;
+        public InputAction @AIm => m_Wrapper.m_Player_AIm;
+        public InputAction @Shoot => m_Wrapper.m_Player_Shoot;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -402,6 +448,12 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @QuestInfo.started += instance.OnQuestInfo;
             @QuestInfo.performed += instance.OnQuestInfo;
             @QuestInfo.canceled += instance.OnQuestInfo;
+            @AIm.started += instance.OnAIm;
+            @AIm.performed += instance.OnAIm;
+            @AIm.canceled += instance.OnAIm;
+            @Shoot.started += instance.OnShoot;
+            @Shoot.performed += instance.OnShoot;
+            @Shoot.canceled += instance.OnShoot;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -424,6 +476,12 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @QuestInfo.started -= instance.OnQuestInfo;
             @QuestInfo.performed -= instance.OnQuestInfo;
             @QuestInfo.canceled -= instance.OnQuestInfo;
+            @AIm.started -= instance.OnAIm;
+            @AIm.performed -= instance.OnAIm;
+            @AIm.canceled -= instance.OnAIm;
+            @Shoot.started -= instance.OnShoot;
+            @Shoot.performed -= instance.OnShoot;
+            @Shoot.canceled -= instance.OnShoot;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -495,6 +553,8 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         void OnSprint(InputAction.CallbackContext context);
         void OnCrouch(InputAction.CallbackContext context);
         void OnQuestInfo(InputAction.CallbackContext context);
+        void OnAIm(InputAction.CallbackContext context);
+        void OnShoot(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {
